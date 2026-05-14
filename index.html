@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chương trình đào tạo nội bộ – Tiêu chuẩn ISO/IEC 27001:2022 | Viettel Networks</title>
+    
+    <!-- Fonts Fallback -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        viettel: {
+                            red: '#E30613',
+                            redDark: '#B30000',
+                            redLight: '#FF2D2D',
+                            black: '#0A0A0A',
+                            dark: '#1A1A1A',
+                            gray1: '#4A4A4A',
+                            gray2: '#7F7F7F',
+                            gray3: '#CCCCCC',
+                            gray4: '#F5F5F5'
+                        }
+                    },
+                    fontFamily: {
+                        heading: ['Montserrat', 'Arial', 'sans-serif'], // Fallback for FS Magistral
+                        body: ['Roboto', 'Helvetica Neue', 'sans-serif'], // Fallback for PF BeauSans Pro
+                    },
+                    gridTemplateColumns: {
+                        '16': 'repeat(16, minmax(0, 1fr))',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Accordion Styling */
+        details > summary {
+            list-style: none;
+        }
+        details > summary::-webkit-details-marker {
+            display: none;
+        }
+        .accordion-content {
+            transition: max-height 0.3s ease-out, opacity 0.3s ease-out;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+        details[open] .accordion-content {
+            max-height: 1000px; /* Arbitrary large height */
+            opacity: 1;
+        }
+        details[open] .ph-caret-down {
+            transform: rotate(180deg);
+        }
+        
+        /* Utility */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid #CCCCCC;
+        }
+        
+        .missing-data {
+            background-color: #FEF3C7;
+            color: #92400E;
+            padding: 2px 4px;
+            border-radius: 4px;
+            font-size: 0.85em;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body class="font-body text-viettel-gray1 bg-white antialiased">
+
+    <!-- 01. Thanh điều hướng / Navigation -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-nav transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-3">
+                    <!-- Text-based Logo as placeholder for real logo -->
+                    <div class="font-heading font-extrabold text-2xl text-viettel-red tracking-tighter uppercase">
+                        Viettel<span class="text-viettel-black font-medium text-lg ml-1">Networks</span>
+                    </div>
+                    <div class="hidden md:block h-8 w-px bg-viettel-gray3 mx-2"></div>
+                    <div class="hidden md:block text-sm font-heading font-medium text-viettel-gray1">
+                        ISO/IEC 27001:2022
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden lg:flex space-x-8">
+                    <a href="#tong-quan" class="text-viettel-gray1 hover:text-viettel-red font-medium transition-colors">Tổng quan</a>
+                    <a href="#doi-tuong" class="text-viettel-gray1 hover:text-viettel-red font-medium transition-colors">Đối tượng</a>
+                    <a href="#noi-dung" class="text-viettel-gray1 hover:text-viettel-red font-medium transition-colors">Nội dung</a>
+                    <a href="#thoi-gian" class="text-viettel-gray1 hover:text-viettel-red font-medium transition-colors">Thời gian</a>
+                </nav>
+
+                <!-- CTA & Contact -->
+                <div class="hidden lg:flex items-center space-x-6">
+                    <div class="text-right text-xs">
+                        <p class="font-medium text-viettel-black"><i class="ph ph-phone mr-1"></i>0989 208 017</p>
+                        <p class="text-viettel-gray2">minhmn@viettel.com.vn</p>
+                    </div>
+                    <a href="#dang-ky" class="bg-viettel-red hover:bg-viettel-redDark text-white font-heading font-bold px-6 py-2.5 rounded transition-all transform hover:scale-105 shadow-md">
+                        Đăng ký tham gia
+                    </a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="flex items-center lg:hidden">
+                    <button id="mobile-menu-btn" class="text-viettel-gray1 hover:text-viettel-red focus:outline-none p-2">
+                        <i class="ph ph-list text-3xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-viettel-gray3 absolute w-full shadow-lg">
+            <div class="px-4 pt-2 pb-6 space-y-1">
+                <a href="#tong-quan" class="block px-3 py-3 text-base font-medium text-viettel-gray1 hover:text-viettel-red hover:bg-viettel-gray4 rounded-md">Tổng quan</a>
+                <a href="#doi-tuong" class="block px-3 py-3 text-base font-medium text-viettel-gray1 hover:text-viettel-red hover:bg-viettel-gray4 rounded-md">Đối tượng</a>
+                <a href="#noi-dung" class="block px-3 py-3 text-base font-medium text-viettel-gray1 hover:text-viettel-red hover:bg-viettel-gray4 rounded-md">Nội dung</a>
+                <a href="#thoi-gian" class="block px-3 py-3 text-base font-medium text-viettel-gray1 hover:text-viettel-red hover:bg-viettel-gray4 rounded-md">Thời gian</a>
+                <div class="mt-4 pt-4 border-t border-viettel-gray3">
+                    <a href="#dang-ky" class="block w-full text-center bg-viettel-red hover:bg-viettel-redDark text-white font-heading font-bold px-6 py-3 rounded transition-colors">
+                        Đăng ký tham gia ngay
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="pt-20">
+        <!-- 02. Hero Section -->
+        <section id="tong-quan" class="relative bg-viettel-gray4 overflow-hidden pt-16 pb-20 lg:pt-24 lg:pb-28">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="lg:grid lg:grid-cols-12 lg:gap-16 items-center">
+                    <div class="lg:col-span-7 mb-12 lg:mb-0">
+                        <span class="inline-block py-1 px-3 rounded bg-viettel-red/10 text-viettel-red font-heading font-bold text-sm mb-6 uppercase tracking-wide">
+                            Chương trình đào tạo nội bộ
+                        </span>
+                        <h1 class="font-heading text-4xl sm:text-5xl lg:text-6xl font-extrabold text-viettel-black leading-tight mb-6">
+                            Tiêu chuẩn <br><span class="text-viettel-red">ISO/IEC 27001:2022</span>
+                        </h1>
+                        <p class="text-xl text-viettel-gray1 font-medium mb-4">
+                            Tham gia chương trình đào tạo nội bộ về ISO/IEC 27001:2022 – tiêu chuẩn quốc tế về Hệ thống Quản lý An toàn Thông tin (Information Security Management System – ISMS).
+                        </p>
+                        <p class="text-base text-viettel-gray1 mb-10">
+                            Chương trình giúp CBCNV nâng cao nhận thức về an toàn thông tin, hiểu các yêu cầu cốt lõi của tiêu chuẩn và áp dụng vào công việc thực tế.
+                        </p>
+                        
+                        <div class="flex flex-col sm:flex-row gap-4 mb-10">
+                            <a href="#dang-ky" class="inline-flex justify-center items-center bg-viettel-red hover:bg-viettel-redDark text-white font-heading font-bold text-lg px-8 py-4 rounded transition-all shadow-lg hover:shadow-xl hover:-translate-y-1">
+                                Đăng ký tham gia
+                            </a>
+                            <a href="#noi-dung" class="inline-flex justify-center items-center bg-white border border-viettel-gray3 hover:border-viettel-gray2 text-viettel-black font-heading font-bold text-lg px-8 py-4 rounded transition-colors">
+                                Xem nội dung chương trình
+                            </a>
+                        </div>
+
+                        <!-- Badge thông tin nhanh -->
+                        <div class="grid grid-cols-2 md:grid-cols-3 gap-4 border-t border-viettel-gray3 pt-6">
+                            <div>
+                                <p class="text-xs text-viettel-gray2 font-medium mb-1">Hạn đăng ký</p>
+                                <p class="font-heading font-bold text-viettel-black flex items-center"><i class="ph-fill ph-calendar-blank text-viettel-red mr-2"></i> 25/5/2026</p>
+                            </div>
+                            <div>
+                                <p class="text-xs text-viettel-gray2 font-medium mb-1">Thời lượng</p>
+                                <p class="font-heading font-bold text-viettel-black flex items-center"><i class="ph-fill ph-clock text-viettel-red mr-2"></i> 8 giờ</p>
+                            </div>
+                            <div class="col-span-2 md:col-span-1">
+                                <p class="text-xs text-viettel-gray2 font-medium mb-1">Hình thức</p>
+                                <p class="font-heading font-bold text-viettel-black flex items-center"><i class="ph-fill ph-laptop text-viettel-red mr-2"></i> Blended Learning</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="lg:col-span-5 relative">
+                        <!-- Abstract Visual / Image Placeholder -->
+                        <div class="relative rounded-2xl overflow-hidden shadow-2xl bg-white border border-viettel-gray3 aspect-[4/3] flex items-center justify-center group">
+                            <div class="absolute inset-0 bg-gradient-to-br from-viettel-gray4 to-viettel-gray3 opacity-50"></div>
+                            <div class="text-center relative z-10 p-8">
+                                <i class="ph ph-shield-check text-7xl text-viettel-red mb-4 opacity-80 group-hover:scale-110 transition-transform duration-500"></i>
+                                <p class="font-heading font-bold text-viettel-gray2">Hình ảnh Hero/Minh họa</p>
+                                <p class="text-sm mt-2"><span class="missing-data">[CẦN BỔ SUNG]</span> Ảnh/video hero chính</p>
+                            </div>
+                            <!-- Decorative elements -->
+                            <div class="absolute -bottom-4 -left-4 w-24 h-24 bg-viettel-red rounded-full mix-blend-multiply filter blur-xl opacity-20"></div>
+                            <div class="absolute -top-4 -right-4 w-32 h-32 bg-blue-500 rounded-full mix-blend-multiply filter blur-xl opacity-10"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 03. Assurance Bar -->
+        <section class="border-y border-viettel-gray3 bg-white py-6">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <p class="text-center text-sm font-bold text-viettel-gray2 uppercase tracking-wider mb-6">Thông tin nổi bật về chương trình</p>
+                <div class="grid grid-cols-2 md:grid-cols-5 gap-6 text-center divide-x-0 md:divide-x divide-viettel-gray3">
+                    <div class="flex flex-col items-center px-2">
+                        <i class="ph ph-globe text-2xl text-viettel-red mb-2"></i>
+                        <p class="text-sm font-medium text-viettel-black">Tiêu chuẩn quốc tế ISO/IEC 27001:2022</p>
+                    </div>
+                    <div class="flex flex-col items-center px-2">
+                        <i class="ph ph-shield-star text-2xl text-viettel-red mb-2"></i>
+                        <p class="text-sm font-medium text-viettel-black">Hệ thống Quản lý An toàn Thông tin</p>
+                    </div>
+                    <div class="flex flex-col items-center px-2">
+                        <i class="ph ph-certificate text-2xl text-viettel-red mb-2"></i>
+                        <p class="text-sm font-medium text-viettel-black">Có chứng nhận hoàn thành nội bộ</p>
+                    </div>
+                    <div class="flex flex-col items-center px-2">
+                        <i class="ph ph-book-open-text text-2xl text-viettel-red mb-2"></i>
+                        <p class="text-sm font-medium text-viettel-black">Tài liệu đào tạo nội dung khóa học</p>
+                    </div>
+                    <div class="flex flex-col items-center px-2 col-span-2 md:col-span-1">
+                        <i class="ph ph-chalkboard-teacher text-2xl text-viettel-red mb-2"></i>
+                        <p class="text-sm font-medium text-viettel-black">HD: Đ/c Văn Thị Ngân (Phòng CNTT)</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 04. Lợi ích cốt lõi -->
+        <section class="py-20 lg:py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="font-heading text-3xl md:text-4xl font-bold text-viettel-black mb-4">Lợi ích khi tham gia chương trình</h2>
+                    <div class="h-1 w-20 bg-viettel-red mx-auto rounded"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Card 1 -->
+                    <div class="bg-white border border-viettel-gray3 rounded-xl p-8 hover:shadow-lg transition-shadow duration-300 group">
+                        <div class="w-14 h-14 bg-viettel-red/10 rounded-lg flex items-center justify-center mb-6 group-hover:bg-viettel-red transition-colors">
+                            <i class="ph ph-brain text-3xl text-viettel-red group-hover:text-white transition-colors"></i>
+                        </div>
+                        <h3 class="font-heading text-xl font-bold text-viettel-black mb-3">Nâng cao nhận thức về ATTT</h3>
+                        <p class="text-viettel-gray1">Học viên được đào tạo nhận thức về tiêu chuẩn ISO/IEC 27001:2022 và vai trò của hệ thống quản lý an toàn thông tin trong tổ chức.</p>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="bg-white border border-viettel-gray3 rounded-xl p-8 hover:shadow-lg transition-shadow duration-300 group">
+                        <div class="w-14 h-14 bg-viettel-red/10 rounded-lg flex items-center justify-center mb-6 group-hover:bg-viettel-red transition-colors">
+                            <i class="ph ph-magnifying-glass text-3xl text-viettel-red group-hover:text-white transition-colors"></i>
+                        </div>
+                        <h3 class="font-heading text-xl font-bold text-viettel-black mb-3">Hiểu các yêu cầu cốt lõi</h3>
+                        <p class="text-viettel-gray1">Nội dung tập trung vào các điều khoản yêu cầu từ 4 đến 10 và các kiểm soát trong Phụ lục A.</p>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="bg-white border border-viettel-gray3 rounded-xl p-8 hover:shadow-lg transition-shadow duration-300 group">
+                        <div class="w-14 h-14 bg-viettel-red/10 rounded-lg flex items-center justify-center mb-6 group-hover:bg-viettel-red transition-colors">
+                            <i class="ph ph-briefcase text-3xl text-viettel-red group-hover:text-white transition-colors"></i>
+                        </div>
+                        <h3 class="font-heading text-xl font-bold text-viettel-black mb-3">Áp dụng vào thực tế</h3>
+                        <p class="text-viettel-gray1">Chương trình định hướng học viên liên hệ các biện pháp, nguy cơ và rủi ro an toàn thông tin đã gặp trong thực tế.</p>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="bg-white border border-viettel-gray3 rounded-xl p-8 hover:shadow-lg transition-shadow duration-300 group lg:col-start-1 lg:ml-auto lg:mr-[-1rem]">
+                        <div class="w-14 h-14 bg-viettel-red/10 rounded-lg flex items-center justify-center mb-6 group-hover:bg-viettel-red transition-colors">
+                            <i class="ph ph-users-three text-3xl text-viettel-red group-hover:text-white transition-colors"></i>
+                        </div>
+                        <h3 class="font-heading text-xl font-bold text-viettel-black mb-3">Hỗ trợ đánh giá nội bộ</h3>
+                        <p class="text-viettel-gray1">Khóa học có phần hướng dẫn đánh giá viên nội bộ theo tiêu chuẩn ISO/IEC 27001:2022.</p>
+                    </div>
+
+                    <!-- Card 5 -->
+                    <div class="bg-white border border-viettel-gray3 rounded-xl p-8 hover:shadow-lg transition-shadow duration-300 group lg:col-start-2 lg:col-span-2 lg:max-w-md">
+                        <div class="w-14 h-14 bg-viettel-red/10 rounded-lg flex items-center justify-center mb-6 group-hover:bg-viettel-red transition-colors">
+                            <i class="ph ph-medal text-3xl text-viettel-red group-hover:text-white transition-colors"></i>
+                        </div>
+                        <h3 class="font-heading text-xl font-bold text-viettel-black mb-3">Nhận chứng nhận & tài liệu</h3>
+                        <p class="text-viettel-gray1">Học viên hoàn thành khóa học được nhận chứng nhận hoàn thành nội bộ và tài liệu đào tạo.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 05. Course Snapshot & 06. Target -->
+        <section id="thoi-gian" class="py-20 bg-viettel-gray4">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="grid lg:grid-cols-2 gap-12 lg:gap-20">
+                    <!-- Course Snapshot -->
+                    <div>
+                        <h2 class="font-heading text-3xl font-bold text-viettel-black mb-8">Thông tin khóa học</h2>
+                        <div class="bg-white rounded-2xl shadow-sm border border-viettel-gray3 p-8">
+                            <ul class="space-y-6">
+                                <li class="flex items-start">
+                                    <div class="flex-shrink-0 mt-1">
+                                        <i class="ph-fill ph-calendar text-viettel-red text-2xl"></i>
+                                    </div>
+                                    <div class="ml-4">
+                                        <p class="text-sm text-viettel-gray2 font-medium">Thời gian</p>
+                                        <p class="text-lg font-bold text-viettel-black">Thứ Sáu, ngày 29/5/2026</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <div class="flex-shrink-0 mt-1">
+                                        <i class="ph-fill ph-clock text-viettel-red text-2xl"></i>
+                                    </div>
+                                    <div class="ml-4">
+                                        <p class="text-sm text-viettel-gray2 font-medium">Thời lượng</p>
+                                        <p class="text-lg font-bold text-viettel-black">8 giờ</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <div class="flex-shrink-0 mt-1">
+                                        <i class="ph-fill ph-chalkboard text-viettel-red text-2xl"></i>
+                                    </div>
+                                    <div class="ml-4">
+                                        <p class="text-sm text-viettel-gray2 font-medium">Hình thức</p>
+                                        <p class="text-lg font-bold text-viettel-black">Blended Learning <span class="text-base font-normal text-viettel-gray1">– kết hợp online và offline</span></p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <div class="flex-shrink-0 mt-1">
+                                        <i class="ph-fill ph-map-pin text-viettel-red text-2xl"></i>
+                                    </div>
+                                    <div class="ml-4">
+                                        <p class="text-sm text-viettel-gray2 font-medium">Địa điểm trực tiếp</p>
+                                        <p class="text-lg font-bold text-viettel-black">Tầng G – Tòa nhà Thái Bình</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <div class="flex-shrink-0 mt-1">
+                                        <i class="ph-fill ph-video-camera text-viettel-red text-2xl"></i>
+                                    </div>
+                                    <div class="ml-4">
+                                        <p class="text-sm text-viettel-gray2 font-medium">Học Online</p>
+                                        <p class="text-lg font-bold text-viettel-black">Qua Zoom <span class="missing-data text-xs font-normal ml-2">[CẦN BỔ SUNG Link]</span></p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start pt-4 border-t border-viettel-gray3">
+                                    <div class="flex-shrink-0 mt-1">
+                                        <i class="ph-fill ph-user-circle text-viettel-gray1 text-2xl"></i>
+                                    </div>
+                                    <div class="ml-4">
+                                        <p class="text-sm text-viettel-gray2 font-medium">Người hướng dẫn</p>
+                                        <p class="text-base font-bold text-viettel-black">Đ/c Văn Thị Ngân – Phòng CNTT</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Target & Requirements -->
+                    <div id="doi-tuong" class="flex flex-col justify-between">
+                        <div class="mb-10">
+                            <h2 class="font-heading text-3xl font-bold text-viettel-black mb-6">Ai nên tham gia chương trình?</h2>
+                            <ul class="space-y-4">
+                                <li class="flex items-start bg-white p-4 rounded-lg border border-viettel-gray3">
+                                    <i class="ph-fill ph-check-circle text-viettel-red text-xl mt-0.5 mr-3 flex-shrink-0"></i>
+                                    <p class="text-viettel-black font-medium">CBCNV cần chứng nhận hoàn thành khóa đào tạo tiêu chuẩn ISO/IEC 27001 để đáp ứng KNL.</p>
+                                </li>
+                                <li class="flex items-start bg-white p-4 rounded-lg border border-viettel-gray3">
+                                    <i class="ph-fill ph-check-circle text-viettel-red text-xl mt-0.5 mr-3 flex-shrink-0"></i>
+                                    <p class="text-viettel-black font-medium">CBCNV có nhu cầu tìm hiểu về tiêu chuẩn ISO/IEC 27001 để phục vụ công việc hàng ngày.</p>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h3 class="font-heading text-2xl font-bold text-viettel-black mb-6 flex items-center">
+                                <i class="ph-fill ph-warning-circle text-viettel-red mr-2"></i> Cần chuẩn bị trước khi học
+                            </h3>
+                            <ul class="space-y-4">
+                                <li class="flex items-start">
+                                    <div class="w-8 h-8 rounded-full bg-viettel-dark text-white flex items-center justify-center font-bold text-sm mr-4 flex-shrink-0">1</div>
+                                    <p class="text-viettel-gray1 pt-1">Nghiên cứu trước tài liệu tiêu chuẩn ISO/IEC 27001 trên LXP.</p>
+                                </li>
+                                <li class="flex items-start">
+                                    <div class="w-8 h-8 rounded-full bg-viettel-dark text-white flex items-center justify-center font-bold text-sm mr-4 flex-shrink-0">2</div>
+                                    <p class="text-viettel-gray1 pt-1">Chuẩn bị một số ví dụ về bảo mật, biện pháp/nguy cơ an toàn thông tin đã gặp hoặc các rủi ro an toàn thông tin trong thực tế.</p>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 07. Nội dung chương trình đào tạo -->
+        <section id="noi-dung" class="py-20 lg:py-24 bg-white">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="font-heading text-3xl md:text-4xl font-bold text-viettel-black mb-4">Nội dung chương trình đào tạo</h2>
+                    <div class="h-1 w-20 bg-viettel-red mx-auto rounded"></div>
+                </div>
+
+                <div class="space-y-4">
+                    <!-- Phẩn 1 -->
+                    <details class="group bg-white border border-viettel-gray3 rounded-xl overflow-hidden" open>
+                        <summary class="flex justify-between items-center font-medium cursor-pointer list-none p-6 hover:bg-viettel-gray4 transition-colors">
+                            <div class="flex items-center">
+                                <span class="text-4xl font-heading font-extrabold text-viettel-gray3 mr-6 group-open:text-viettel-red transition-colors">01</span>
+                                <h3 class="font-heading text-xl font-bold text-viettel-black">Tổng quan về ISO/IEC 27001:2022</h3>
+                            </div>
+                            <span class="transition group-open:rotate-180">
+                                <i class="ph ph-caret-down text-2xl text-viettel-gray2 group-open:text-viettel-red"></i>
+                            </span>
+                        </summary>
+                        <div class="text-viettel-gray1 p-6 pt-0 ml-[4.5rem] accordion-content border-t border-viettel-gray4">
+                            <p class="mt-4">Giới thiệu tổng quan về tiêu chuẩn ISO/IEC 27001:2022 và vai trò của Hệ thống Quản lý An toàn Thông tin trong tổ chức.</p>
+                        </div>
+                    </details>
+
+                    <!-- Phẩn 2 -->
+                    <details class="group bg-white border border-viettel-gray3 rounded-xl overflow-hidden">
+                        <summary class="flex justify-between items-center font-medium cursor-pointer list-none p-6 hover:bg-viettel-gray4 transition-colors">
+                            <div class="flex items-center">
+                                <span class="text-4xl font-heading font-extrabold text-viettel-gray3 mr-6 group-open:text-viettel-red transition-colors">02</span>
+                                <h3 class="font-heading text-xl font-bold text-viettel-black">Các điều khoản yêu cầu từ <span class="text-viettel-red">4–10</span></h3>
+                            </div>
+                            <span class="transition group-open:rotate-180">
+                                <i class="ph ph-caret-down text-2xl text-viettel-gray2 group-open:text-viettel-red"></i>
+                            </span>
+                        </summary>
+                        <div class="text-viettel-gray1 p-6 pt-0 ml-[4.5rem] accordion-content border-t border-viettel-gray4">
+                            <p class="mt-4 mb-3 font-medium text-viettel-black">Nội dung gồm:</p>
+                            <ul class="grid grid-cols-1 md:grid-cols-2 gap-2 list-disc list-inside">
+                                <li>Điều khoản 4: Bối cảnh của tổ chức</li>
+                                <li>Điều khoản 5: Sự lãnh đạo</li>
+                                <li>Điều khoản 6: Hoạch định</li>
+                                <li>Điều khoản 7: Hỗ trợ</li>
+                                <li>Điều khoản 8: Vận hành</li>
+                                <li>Điều khoản 9: Đánh giá hiệu suất</li>
+                                <li>Điều khoản 10: Cải tiến</li>
+                            </ul>
+                        </div>
+                    </details>
+
+                    <!-- Phẩn 3 -->
+                    <details class="group bg-white border border-viettel-gray3 rounded-xl overflow-hidden">
+                        <summary class="flex justify-between items-center font-medium cursor-pointer list-none p-6 hover:bg-viettel-gray4 transition-colors">
+                            <div class="flex items-center">
+                                <span class="text-4xl font-heading font-extrabold text-viettel-gray3 mr-6 group-open:text-viettel-red transition-colors">03</span>
+                                <h3 class="font-heading text-xl font-bold text-viettel-black">Phụ lục A – <span class="text-viettel-red">93</span> kiểm soát bảo mật thông tin</h3>
+                            </div>
+                            <span class="transition group-open:rotate-180">
+                                <i class="ph ph-caret-down text-2xl text-viettel-gray2 group-open:text-viettel-red"></i>
+                            </span>
+                        </summary>
+                        <div class="text-viettel-gray1 p-6 pt-0 ml-[4.5rem] accordion-content border-t border-viettel-gray4">
+                            <p class="mt-4 mb-3 font-medium text-viettel-black">Nội dung gồm:</p>
+                            <ul class="space-y-3">
+                                <li class="flex items-center bg-viettel-gray4 p-3 rounded"><span class="font-bold text-viettel-black mr-2">Chủ đề 5:</span> Kiểm soát tổ chức <span class="ml-auto bg-white px-2 py-1 rounded text-sm font-bold border border-viettel-gray3"><span class="text-viettel-red">37</span> kiểm soát</span></li>
+                                <li class="flex items-center bg-viettel-gray4 p-3 rounded"><span class="font-bold text-viettel-black mr-2">Chủ đề 6:</span> Kiểm soát con người <span class="ml-auto bg-white px-2 py-1 rounded text-sm font-bold border border-viettel-gray3"><span class="text-viettel-red">8</span> kiểm soát</span></li>
+                                <li class="flex items-center bg-viettel-gray4 p-3 rounded"><span class="font-bold text-viettel-black mr-2">Chủ đề 7:</span> Kiểm soát vật lý <span class="ml-auto bg-white px-2 py-1 rounded text-sm font-bold border border-viettel-gray3"><span class="text-viettel-red">14</span> kiểm soát</span></li>
+                                <li class="flex items-center bg-viettel-gray4 p-3 rounded"><span class="font-bold text-viettel-black mr-2">Chủ đề 8:</span> Kiểm soát công nghệ <span class="ml-auto bg-white px-2 py-1 rounded text-sm font-bold border border-viettel-gray3"><span class="text-viettel-red">34</span> kiểm soát</span></li>
+                            </ul>
+                        </div>
+                    </details>
+
+                    <!-- Phẩn 4 -->
+                    <details class="group bg-white border border-viettel-gray3 rounded-xl overflow-hidden">
+                        <summary class="flex justify-between items-center font-medium cursor-pointer list-none p-6 hover:bg-viettel-gray4 transition-colors">
+                            <div class="flex items-center">
+                                <span class="text-4xl font-heading font-extrabold text-viettel-gray3 mr-6 group-open:text-viettel-red transition-colors">04</span>
+                                <h3 class="font-heading text-xl font-bold text-viettel-black">Hướng dẫn đánh giá viên nội bộ</h3>
+                            </div>
+                            <span class="transition group-open:rotate-180">
+                                <i class="ph ph-caret-down text-2xl text-viettel-gray2 group-open:text-viettel-red"></i>
+                            </span>
+                        </summary>
+                        <div class="text-viettel-gray1 p-6 pt-0 ml-[4.5rem] accordion-content border-t border-viettel-gray4">
+                            <p class="mt-4">Cung cấp nội dung hướng dẫn phục vụ hoạt động đánh giá viên nội bộ theo tiêu chuẩn ISO/IEC 27001:2022.</p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- 08. Lộ trình tham gia & 09. Điều kiện, Quyền lợi -->
+        <section class="py-20 lg:py-24 bg-viettel-dark text-white relative">
+            <div class="absolute inset-0 opacity-5 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-white via-transparent to-transparent"></div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                
+                <!-- Roadmap -->
+                <div class="mb-24">
+                    <div class="text-center mb-16">
+                        <h2 class="font-heading text-3xl md:text-4xl font-bold mb-4">Lộ trình tham gia và hoàn thành</h2>
+                        <div class="h-1 w-20 bg-viettel-red mx-auto rounded"></div>
+                    </div>
+
+                    <!-- Horizontal timeline for desktop, vertical for mobile -->
+                    <div class="relative max-w-5xl mx-auto">
+                        <!-- Desktop Line -->
+                        <div class="hidden md:block absolute top-8 left-10 right-10 h-0.5 bg-viettel-gray1"></div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-5 gap-8 md:gap-4">
+                            <!-- Step 1 -->
+                            <div class="relative flex md:flex-col items-start md:items-center">
+                                <div class="md:hidden absolute left-[1.15rem] top-10 bottom-[-2rem] w-px bg-viettel-gray1"></div>
+                                <div class="w-10 h-10 rounded-full bg-viettel-red text-white flex items-center justify-center font-heading font-bold text-lg z-10 border-4 border-viettel-dark flex-shrink-0">1</div>
+                                <div class="ml-6 md:ml-0 md:mt-6 md:text-center">
+                                    <h4 class="font-bold text-lg mb-2">Nghiên cứu trước</h4>
+                                    <p class="text-viettel-gray3 text-sm">Tài liệu tiêu chuẩn ISO/IEC 27001 trên LXP.</p>
+                                </div>
+                            </div>
+                            <!-- Step 2 -->
+                            <div class="relative flex md:flex-col items-start md:items-center">
+                                <div class="md:hidden absolute left-[1.15rem] top-10 bottom-[-2rem] w-px bg-viettel-gray1"></div>
+                                <div class="w-10 h-10 rounded-full bg-viettel-red text-white flex items-center justify-center font-heading font-bold text-lg z-10 border-4 border-viettel-dark flex-shrink-0">2</div>
+                                <div class="ml-6 md:ml-0 md:mt-6 md:text-center">
+                                    <h4 class="font-bold text-lg mb-2">Chuẩn bị ví dụ</h4>
+                                    <p class="text-viettel-gray3 text-sm">Về bảo mật, nguy cơ, rủi ro an toàn thông tin trong thực tế.</p>
+                                </div>
+                            </div>
+                            <!-- Step 3 -->
+                            <div class="relative flex md:flex-col items-start md:items-center">
+                                <div class="md:hidden absolute left-[1.15rem] top-10 bottom-[-2rem] w-px bg-viettel-gray1"></div>
+                                <div class="w-10 h-10 rounded-full bg-viettel-red text-white flex items-center justify-center font-heading font-bold text-lg z-10 border-4 border-viettel-dark flex-shrink-0">3</div>
+                                <div class="ml-6 md:ml-0 md:mt-6 md:text-center">
+                                    <h4 class="font-bold text-lg mb-2">Tham gia đào tạo</h4>
+                                    <p class="text-viettel-gray3 text-sm">Thứ Sáu, 29/5/2026 theo hình thức Blended Learning.</p>
+                                </div>
+                            </div>
+                            <!-- Step 4 -->
+                            <div class="relative flex md:flex-col items-start md:items-center">
+                                <div class="md:hidden absolute left-[1.15rem] top-10 bottom-[-2rem] w-px bg-viettel-gray1"></div>
+                                <div class="w-10 h-10 rounded-full bg-viettel-red text-white flex items-center justify-center font-heading font-bold text-lg z-10 border-4 border-viettel-dark flex-shrink-0">4</div>
+                                <div class="ml-6 md:ml-0 md:mt-6 md:text-center">
+                                    <h4 class="font-bold text-lg mb-2">Làm bài thi</h4>
+                                    <p class="text-viettel-gray3 text-sm">Thực hiện bài thi cuối khóa để đánh giá.</p>
+                                </div>
+                            </div>
+                            <!-- Step 5 -->
+                            <div class="relative flex md:flex-col items-start md:items-center">
+                                <div class="w-10 h-10 rounded-full bg-white text-viettel-red flex items-center justify-center font-heading font-bold text-lg z-10 border-4 border-viettel-dark flex-shrink-0">
+                                    <i class="ph-bold ph-check"></i>
+                                </div>
+                                <div class="ml-6 md:ml-0 md:mt-6 md:text-center">
+                                    <h4 class="font-bold text-lg mb-2 text-viettel-redLight">Hoàn thành</h4>
+                                    <p class="text-viettel-gray3 text-sm">Điểm đạt từ 7 trở lên & tham gia đầy đủ.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="text-center mt-12">
+                            <a href="#dang-ky" class="inline-block bg-viettel-red hover:bg-viettel-redDark text-white font-heading font-bold px-8 py-3 rounded transition-colors shadow-lg">
+                                Đăng ký tham gia trước 25/5/2026
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Requirements & Benefits -->
+                <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                    <!-- Điều kiện -->
+                    <div class="bg-[#242424] rounded-xl p-8 border border-viettel-gray1 hover:border-viettel-red transition-colors">
+                        <div class="flex items-center mb-6">
+                            <i class="ph ph-target text-4xl text-viettel-red mr-4"></i>
+                            <h3 class="font-heading text-2xl font-bold">Điều kiện hoàn thành</h3>
+                        </div>
+                        <ul class="space-y-4">
+                            <li class="flex items-start">
+                                <i class="ph-bold ph-check text-viettel-red mt-1 mr-3"></i>
+                                <span>Tham gia đầy đủ khóa học.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="ph-bold ph-check text-viettel-red mt-1 mr-3"></i>
+                                <span>Thi đạt bài thi cuối khóa với điểm đạt <strong class="text-white bg-viettel-red px-1 rounded">từ 7 điểm trở lên</strong>.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Quyền lợi -->
+                    <div class="bg-gradient-to-br from-[#242424] to-[#1A1A1A] rounded-xl p-8 border border-viettel-red relative overflow-hidden">
+                        <div class="absolute -right-6 -bottom-6 opacity-10">
+                            <i class="ph-fill ph-certificate text-9xl"></i>
+                        </div>
+                        <div class="flex items-center mb-6 relative z-10">
+                            <i class="ph ph-gift text-4xl text-viettel-red mr-4"></i>
+                            <h3 class="font-heading text-2xl font-bold">Quyền lợi học viên</h3>
+                        </div>
+                        <ul class="space-y-4 relative z-10">
+                            <li class="flex items-start">
+                                <i class="ph-bold ph-star text-viettel-red mt-1 mr-3 flex-shrink-0"></i>
+                                <span>Nhận <strong class="text-white">chứng nhận hoàn thành nội bộ</strong> khi hoàn thành khóa học Tiêu chuẩn ISO/IEC 27001:2022.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="ph-bold ph-star text-viettel-red mt-1 mr-3 flex-shrink-0"></i>
+                                <span>Nhận <strong class="text-white">tài liệu đào tạo</strong> nội dung khóa học Tiêu chuẩn ISO/IEC 27001:2022.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 10. Biểu mẫu đăng ký -->
+        <section id="dang-ky" class="py-20 lg:py-24 bg-viettel-gray4 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-white rounded-2xl shadow-xl overflow-hidden border border-viettel-gray3">
+                    <div class="lg:grid lg:grid-cols-5">
+                        
+                        <!-- Info Side -->
+                        <div class="lg:col-span-2 bg-viettel-red text-white p-10 lg:p-12 flex flex-col justify-between">
+                            <div>
+                                <h2 class="font-heading text-3xl font-bold mb-6">Đăng ký thông tin tham gia</h2>
+                                <p class="text-red-100 text-lg mb-8">Học viên đăng ký thông tin qua biểu mẫu khảo sát để tham gia chương trình.</p>
+                                
+                                <div class="bg-black/20 rounded-lg p-6 border border-white/20 backdrop-blur-sm">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="uppercase tracking-wider text-xs font-bold text-red-200">Hạn cuối đăng ký</span>
+                                        <i class="ph ph-alarm text-2xl text-white"></i>
+                                    </div>
+                                    <div class="font-heading text-3xl font-extrabold">25/5/2026</div>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-12 hidden lg:block">
+                                <i class="ph ph-file-text text-8xl opacity-20"></i>
+                            </div>
+                        </div>
+
+                        <!-- Form Side -->
+                        <div class="lg:col-span-3 p-10 lg:p-12">
+                            <form action="#" method="POST" class="space-y-6" id="registrationForm">
+                                
+                                <div>
+                                    <label for="employeeId" class="block text-sm font-medium text-viettel-black mb-1">Mã nhân viên <span class="text-viettel-red">*</span></label>
+                                    <input type="text" id="employeeId" name="employeeId" required 
+                                        class="w-full px-4 py-3 rounded-md border border-viettel-gray3 bg-viettel-gray4 focus:bg-white focus:outline-none focus:ring-2 focus:ring-viettel-red focus:border-transparent transition-colors"
+                                        placeholder="Ví dụ: 012345">
+                                </div>
+
+                                <div>
+                                    <label for="fullName" class="block text-sm font-medium text-viettel-black mb-1">Họ và tên <span class="text-viettel-red">*</span></label>
+                                    <input type="text" id="fullName" name="fullName" required 
+                                        class="w-full px-4 py-3 rounded-md border border-viettel-gray3 bg-viettel-gray4 focus:bg-white focus:outline-none focus:ring-2 focus:ring-viettel-red focus:border-transparent transition-colors"
+                                        placeholder="Nhập họ và tên đầy đủ">
+                                </div>
+
+                                <div>
+                                    <label for="purpose" class="block text-sm font-medium text-viettel-black mb-1">Mục đích tham gia chương trình <span class="text-viettel-red">*</span></label>
+                                    <select id="purpose" name="purpose" required 
+                                        class="w-full px-4 py-3 rounded-md border border-viettel-gray3 bg-viettel-gray4 focus:bg-white focus:outline-none focus:ring-2 focus:ring-viettel-red focus:border-transparent transition-colors">
+                                        <option value="" disabled selected>-- Chọn mục đích tham gia --</option>
+                                        <option value="knl">Đáp ứng KNL (Cần chứng nhận hoàn thành)</option>
+                                        <option value="knowledge">Tìm hiểu tiêu chuẩn phục vụ công việc hàng ngày</option>
+                                        <option value="other">Khác</option>
+                                    </select>
+                                </div>
+
+                                <div class="pt-4">
+                                    <button type="submit" class="w-full bg-viettel-red hover:bg-viettel-redDark text-white font-heading font-bold text-lg px-8 py-4 rounded transition-colors shadow-md flex justify-center items-center">
+                                        Gửi đăng ký <i class="ph-bold ph-paper-plane-right ml-2"></i>
+                                    </button>
+                                    <p class="text-xs text-center text-viettel-gray2 mt-4">
+                                        Form sẽ được trỏ tới: <span class="missing-data">[CẦN BỔ SUNG]</span> URL form khảo sát thực tế.
+                                    </p>
+                                </div>
+                            </form>
+                            
+                            <!-- Success Message (Hidden by default) -->
+                            <div id="successMessage" class="hidden text-center py-12">
+                                <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <i class="ph-bold ph-check text-3xl text-green-600"></i>
+                                </div>
+                                <h3 class="font-heading text-2xl font-bold text-viettel-black mb-2">Đăng ký thành công!</h3>
+                                <p class="text-viettel-gray1">Cảm ơn bạn đã đăng ký tham gia chương trình. Thông tin chi tiết sẽ được gửi qua email nội bộ.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 11. FAQ – Câu hỏi thường gặp -->
+        <section class="py-20 bg-white">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="font-heading text-3xl font-bold text-viettel-black mb-4">Câu hỏi thường gặp</h2>
+                    <div class="h-1 w-20 bg-viettel-red mx-auto rounded"></div>
+                </div>
+
+                <div class="space-y-4">
+                    <details class="group bg-white border border-viettel-gray3 rounded-lg overflow-hidden">
+                        <summary class="flex justify-between items-center font-medium cursor-pointer list-none p-5 hover:bg-viettel-gray4 transition-colors">
+                            <h3 class="font-medium text-viettel-black pr-4">Ai nên tham gia chương trình?</h3>
+                            <span class="transition group-open:rotate-180 flex-shrink-0 text-viettel-gray2 group-open:text-viettel-red">
+                                <i class="ph-bold ph-plus group-open:hidden"></i>
+                                <i class="ph-bold ph-minus hidden group-open:block"></i>
+                            </span>
+                        </summary>
+                        <div class="text-viettel-gray1 p-5 pt-0 accordion-content border-t border-viettel-gray4">
+                            <p class="mt-3">CBCNV cần chứng nhận hoàn thành khóa đào tạo tiêu chuẩn ISO/IEC 27001 để đáp ứng KNL và CBCNV có nhu cầu tìm hiểu về tiêu chuẩn ISO/IEC 27001 để phục vụ công việc hàng ngày.</p>
+                        </div>
+                    </details>
+
+                    <details class="group bg-white border border-viettel-gray3 rounded-lg overflow-hidden">
+                        <summary class="flex justify-between items-center font-medium cursor-pointer list-none p-5 hover:bg-viettel-gray4 transition-colors">
+                            <h3 class="font-medium text-viettel-black pr-4">Khóa học diễn ra khi nào và ở đâu?</h3>
+                            <span class="transition group-open:rotate-180 flex-shrink-0 text-viettel-gray2 group-open:text-viettel-red">
+                                <i class="ph-bold ph-plus group-open:hidden"></i>
+                                <i class="ph-bold ph-minus hidden group-open:block"></i>
+                            </span>
+                        </summary>
+                        <div class="text-viettel-gray1 p-5 pt-0 accordion-content border-t border-viettel-gray4">
+                            <p class="mt-3">Khóa học diễn ra vào <strong>Thứ Sáu, ngày 29/5/2026</strong>. Học viên tham gia trực tiếp tại tầng G – Tòa nhà Thái Bình hoặc tham gia online qua Zoom (Hình thức Blended Learning).</p>
+                        </div>
+                    </details>
+
+                    <details class="group bg-white border border-viettel-gray3 rounded-lg overflow-hidden">
+                        <summary class="flex justify-between items-center font-medium cursor-pointer list-none p-5 hover:bg-viettel-gray4 transition-colors">
+                            <h3 class="font-medium text-viettel-black pr-4">Khóa học kéo dài bao lâu?</h3>
+                            <span class="transition group-open:rotate-180 flex-shrink-0 text-viettel-gray2 group-open:text-viettel-red">
+                                <i class="ph-bold ph-plus group-open:hidden"></i>
+                                <i class="ph-bold ph-minus hidden group-open:block"></i>
+                            </span>
+                        </summary>
+                        <div class="text-viettel-gray1 p-5 pt-0 accordion-content border-t border-viettel-gray4">
+                            <p class="mt-3">Thời lượng khóa học là 8 giờ.</p>
+                        </div>
+                    </details>
+
+                    <details class="group bg-white border border-viettel-gray3 rounded-lg overflow-hidden">
+                        <summary class="flex justify-between items-center font-medium cursor-pointer list-none p-5 hover:bg-viettel-gray4 transition-colors">
+                            <h3 class="font-medium text-viettel-black pr-4">Cần chuẩn bị gì trước khi học?</h3>
+                            <span class="transition group-open:rotate-180 flex-shrink-0 text-viettel-gray2 group-open:text-viettel-red">
+                                <i class="ph-bold ph-plus group-open:hidden"></i>
+                                <i class="ph-bold ph-minus hidden group-open:block"></i>
+                            </span>
+                        </summary>
+                        <div class="text-viettel-gray1 p-5 pt-0 accordion-content border-t border-viettel-gray4">
+                            <p class="mt-3">Học viên cần nghiên cứu trước tài liệu tiêu chuẩn ISO/IEC 27001 trên LXP và chuẩn bị ví dụ về bảo mật, biện pháp/nguy cơ hoặc rủi ro an toàn thông tin trong thực tế.</p>
+                        </div>
+                    </details>
+
+                    <details class="group bg-white border border-viettel-gray3 rounded-lg overflow-hidden">
+                        <summary class="flex justify-between items-center font-medium cursor-pointer list-none p-5 hover:bg-viettel-gray4 transition-colors">
+                            <h3 class="font-medium text-viettel-black pr-4">Điều kiện hoàn thành khóa học là gì?</h3>
+                            <span class="transition group-open:rotate-180 flex-shrink-0 text-viettel-gray2 group-open:text-viettel-red">
+                                <i class="ph-bold ph-plus group-open:hidden"></i>
+                                <i class="ph-bold ph-minus hidden group-open:block"></i>
+                            </span>
+                        </summary>
+                        <div class="text-viettel-gray1 p-5 pt-0 accordion-content border-t border-viettel-gray4">
+                            <p class="mt-3">Học viên cần tham gia đầy đủ và thi đạt bài thi cuối khóa với điểm đạt từ 7 điểm trở lên.</p>
+                        </div>
+                    </details>
+                </div>
+
+                <div class="mt-10 text-center">
+                    <p class="text-viettel-gray2 text-sm mb-3">Bạn còn câu hỏi khác?</p>
+                    <a href="#footer-contact" class="inline-flex items-center text-viettel-red font-bold hover:text-viettel-redDark transition-colors">
+                        Liên hệ đầu mối chương trình <i class="ph-bold ph-arrow-right ml-1"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 12. Final CTA -->
+        <section class="py-20 lg:py-28 bg-viettel-black text-white text-center px-4 relative overflow-hidden">
+            <!-- Decorative Background Lines -->
+            <div class="absolute inset-0 opacity-10">
+                <div class="absolute w-full h-px bg-viettel-red top-1/4 transform -rotate-12"></div>
+                <div class="absolute w-full h-px bg-viettel-red top-2/4 transform rotate-12"></div>
+                <div class="absolute w-full h-px bg-viettel-red top-3/4 transform -rotate-6"></div>
+            </div>
+
+            <div class="max-w-3xl mx-auto relative z-10">
+                <h2 class="font-heading text-3xl md:text-5xl font-bold mb-6 leading-tight">Sẵn sàng tham gia chương trình đào tạo ISO/IEC 27001:2022?</h2>
+                <p class="text-lg text-gray-400 mb-10 max-w-2xl mx-auto">Đăng ký tham gia để nâng cao nhận thức về an toàn thông tin, hiểu các yêu cầu cốt lõi của tiêu chuẩn và chuẩn bị cho hoạt động áp dụng trong công việc thực tế.</p>
+                
+                <a href="#dang-ky" class="inline-block bg-viettel-red hover:bg-viettel-redDark text-white font-heading font-bold text-xl px-10 py-5 rounded transition-transform transform hover:scale-105 shadow-2xl">
+                    Đăng ký tham gia ngay
+                </a>
+                <p class="mt-4 text-sm text-viettel-gray2 font-medium">Hạn cuối đăng ký: <span class="text-white">25/5/2026</span></p>
+            </div>
+        </section>
+    </main>
+
+    <!-- 14. Footer -->
+    <footer id="footer-contact" class="bg-[#0A0A0A] border-t border-[#1A1A1A] pt-16 pb-8 text-viettel-gray2 text-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+                <!-- Brand -->
+                <div class="col-span-1 md:col-span-2 lg:col-span-1">
+                    <div class="font-heading font-extrabold text-2xl text-white tracking-tighter uppercase mb-4">
+                        Viettel<span class="text-viettel-red font-medium text-lg ml-1">Networks</span>
+                    </div>
+                    <p class="text-viettel-gray3 font-medium mb-2">Chương trình đào tạo nội bộ</p>
+                    <p>Tiêu chuẩn ISO/IEC 27001:2022</p>
+                </div>
+
+                <!-- Links -->
+                <div>
+                    <h4 class="text-white font-bold mb-4 uppercase tracking-wider text-xs">Điều hướng</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#tong-quan" class="hover:text-white transition-colors">Tổng quan</a></li>
+                        <li><a href="#doi-tuong" class="hover:text-white transition-colors">Đối tượng</a></li>
+                        <li><a href="#noi-dung" class="hover:text-white transition-colors">Nội dung chương trình</a></li>
+                        <li><a href="#dang-ky" class="hover:text-white transition-colors">Đăng ký tham gia</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div class="col-span-1 md:col-span-2">
+                    <h4 class="text-white font-bold mb-4 uppercase tracking-wider text-xs">Thông tin liên hệ</h4>
+                    <div class="bg-[#1A1A1A] p-4 rounded-lg border border-[#333333]">
+                        <p class="text-white font-medium mb-2">Đ/c Mai Ngọc Minh</p>
+                        <p class="mb-3 text-xs">Phòng Nhân sự – Tổng Công ty Mạng lưới</p>
+                        <div class="flex items-center mb-2">
+                            <i class="ph-fill ph-phone text-viettel-gray3 mr-2"></i>
+                            <a href="tel:0989208017" class="hover:text-white transition-colors text-white font-medium">0989 208 017</a>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="ph-fill ph-envelope text-viettel-gray3 mr-2"></i>
+                            <a href="mailto:minhmn@viettel.com.vn" class="hover:text-white transition-colors">minhmn@viettel.com.vn</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-[#1A1A1A] pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p>© 2025 Tổng Công ty Mạng lưới Viettel (VTNet). Nội bộ sử dụng.</p>
+                <div class="flex space-x-4 text-xs">
+                    <a href="#" class="hover:text-white transition-colors"><span class="missing-data">[CẦN BỔ SUNG]</span> Chính sách Bảo mật</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 13. Sticky CTA Bar khi cuộn -->
+    <div id="sticky-cta" class="fixed bottom-0 left-0 w-full bg-white border-t border-viettel-gray3 shadow-[0_-10px_30px_rgba(0,0,0,0.1)] transform translate-y-full transition-transform duration-300 z-40 hidden md:block">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex justify-between items-center">
+            <div class="flex items-center">
+                <i class="ph-fill ph-info text-viettel-red text-2xl mr-3"></i>
+                <p class="font-medium text-viettel-black hidden lg:block">Đăng ký chương trình đào tạo ISO/IEC 27001:2022 trước <span class="font-bold text-viettel-red">25/5/2026</span></p>
+            </div>
+            <div class="flex items-center space-x-6">
+                <div class="hidden lg:block text-right">
+                    <p class="text-xs text-viettel-gray2">Hỗ trợ nhanh</p>
+                    <p class="font-bold text-viettel-black">0989 208 017</p>
+                </div>
+                <a href="#dang-ky" class="bg-viettel-red hover:bg-viettel-redDark text-white font-heading font-bold px-6 py-2 rounded transition-colors whitespace-nowrap shadow-sm">
+                    Đăng ký tham gia
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Mobile Sticky CTA Bottom -->
+    <div class="md:hidden fixed bottom-0 left-0 w-full p-4 bg-white/90 backdrop-blur border-t border-viettel-gray3 z-40">
+        <a href="#dang-ky" class="block w-full text-center bg-viettel-red hover:bg-viettel-redDark text-white font-heading font-bold px-6 py-3 rounded shadow-lg">
+            Đăng ký tham gia
+        </a>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mobile Menu Toggle
+            const btn = document.getElementById('mobile-menu-btn');
+            const menu = document.getElementById('mobile-menu');
+            const icon = btn.querySelector('i');
+
+            btn.addEventListener('click', () => {
+                menu.classList.toggle('hidden');
+                if (menu.classList.contains('hidden')) {
+                    icon.classList.remove('ph-x');
+                    icon.classList.add('ph-list');
+                } else {
+                    icon.classList.remove('ph-list');
+                    icon.classList.add('ph-x');
+                }
+            });
+
+            // Close mobile menu on link click
+            menu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    menu.classList.add('hidden');
+                    icon.classList.remove('ph-x');
+                    icon.classList.add('ph-list');
+                });
+            });
+
+            // Sticky Header & Bottom CTA on scroll
+            const header = document.querySelector('header');
+            const stickyCta = document.getElementById('sticky-cta');
+            const heroSection = document.getElementById('tong-quan');
+
+            window.addEventListener('scroll', () => {
+                // Header styling
+                if (window.scrollY > 10) {
+                    header.classList.add('shadow-md');
+                } else {
+                    header.classList.remove('shadow-md');
+                }
+
+                // Sticky CTA visibility (Desktop)
+                if (heroSection) {
+                    const heroBottom = heroSection.offsetTop + heroSection.offsetHeight;
+                    if (window.scrollY > heroBottom) {
+                        stickyCta.classList.remove('translate-y-full');
+                    } else {
+                        stickyCta.classList.add('translate-y-full');
+                    }
+                }
+            });
+
+            // Form Submit Simulation
+            const form = document.getElementById('registrationForm');
+            const successMsg = document.getElementById('successMessage');
+
+            if(form) {
+                form.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    // Simulate API call
+                    const btn = form.querySelector('button[type="submit"]');
+                    const originalText = btn.innerHTML;
+                    btn.innerHTML = '<i class="ph ph-spinner animate-spin mr-2"></i> Đang gửi...';
+                    btn.disabled = true;
+
+                    setTimeout(() => {
+                        form.classList.add('hidden');
+                        successMsg.classList.remove('hidden');
+                    }, 1000);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
